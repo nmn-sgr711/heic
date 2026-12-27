@@ -7,36 +7,51 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Cache vcpkg installed packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ env.VCPKG_INSTALLATION_ROOT }}\installed
+            C:\vcpkg\installed
+          key: vcpkg-x64-libheif-libde265-win2022
+
       - name: Install libheif with libde265 via vcpkg
         shell: pwsh
         run: |
-          & "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe" install "libheif[libde265]:x64-windows"
+          $vcpkg = "$env:VCPKG_INSTALLATION_ROOT\vcpkg.exe"
+          if (-not (Test-Path $vcpkg)) { $vcpkg = "C:\vcpkg\vcpkg.exe" }
+          & $vcpkg install "libheif[libde265]:x64-windows"
 
       - name: Configure CMake
-        shell: cmd
+        shell: pwsh
         run: |
-          call "C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || call "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="%VCPKG_INSTALLATION_ROOT%\scripts\buildsystems\vcpkg.cmake"
+          $toolchain = "$env:VCPKG_INSTALLATION_ROOT\scripts\buildsystems\vcpkg.cmake"
+          if (-not (Test-Path $toolchain)) { $toolchain = "C:\vcpkg\scripts\buildsystems\vcpkg.cmake" }
+          cmake -S . -B build -G "Visual Studio 17 2022" -A x64 "-DCMAKE_TOOLCHAIN_FILE=$toolchain"
 
       - name: Build Release DLL
         shell: pwsh
         run: |
-          cmake --build build --config Release 
-    - name: Package DLLs and registration files
-    shell: pwsh
-    run: |
-      New-Item -ItemType Directory -Force -Path dist | Out-Null
-      Get-ChildItem -Path build -Recurse -Filter "*.dll" | Where-Object { $_.FullName -notlike "*vcpkg*" } | Copy-Item -Destination dist -Force
-      Copy-Item -Path exports.def, register_heic_wic.reg -Destination dist -ErrorAction SilentlyContinue
+          cmake --build build --config Release
 
-  - name: Upload downloadable zip artifact
-    uses: actions/upload-artifact@v4
-    with:
-      name: wic-heic-codec-x64
-      path: dist/
+      - name: Package DLLs and registration files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Get-ChildItem -Path build -Recurse -Filter "*.dll" |
+            Where-Object { $_.FullName -notlike "*vcpkg*" } |
+            Copy-Item -Destination dist -Force
+          Copy-Item -Path exports.def, register_heic_wic.reg -Destination dist -ErrorAction SilentlyContinue
+
+      - name: Upload downloadable zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wic-heic-codec-x64
+          path: dist/
+          if-no-files-found: error
