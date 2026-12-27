@@ -27,8 +27,8 @@ jobs:
       - name: Build Release DLL
         shell: pwsh
         run: |
-          cmake --build build --config Release
-          - name: Package DLLs and registration files
+          cmake --build build --config Release 
+    - name: Package DLLs and registration files
     shell: pwsh
     run: |
       New-Item -ItemType Directory -Force -Path dist | Out-Null
