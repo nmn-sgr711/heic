@@ -1,0 +1,127 @@
+Windows Registry Editor Version 5.00
+
+; Reference manual registration script (equivalent to running: regsvr32 wic_heic_codec.dll).
+; Replace the InprocServer32 path below with the absolute path to your built wic_heic_codec.dll.
+
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}]
+@="HEIC/HEIF WIC Decoder (libheif)"
+"FriendlyName"="HEIC/HEIF WIC Decoder (libheif)"
+"Author"="HEIC WIC Codec"
+"Description"="libheif + libde265 WIC decoder for .heic and .heif images"
+"Version"="1.0.0.0"
+"SpecVersion"="1.0.0.0"
+"Vendor"="{5A2C8E14-9D37-4B62-8F10-3E7A9C1D4B52}"
+"ContainerFormat"="{E1E62521-6787-405B-A339-500715B5763F}"
+"MimeTypes"="image/heic,image/heif,image/heic-sequence,image/heif-sequence"
+"FileExtensions"=".heic,.heif"
+"SupportAnimation"=dword:00000000
+"SupportChromaKey"=dword:00000000
+"SupportLossless"=dword:00000000
+"SupportMultiframe"=dword:00000001
+
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\InprocServer32]
+@="C:\\path\\to\\wic_heic_codec.dll"
+"ThreadingModel"="Both"
+
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Formats\{6FDDC324-4E03-4BFE-B185-3D77768DC90F}]
+
+; Offset 4 = 'ftyp' + 4-byte brand
+; 0: ftypheic
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\0]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,68,65,69,63
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 1: ftypheix
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\1]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,68,65,69,78
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 2: ftyphevc
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\2]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,68,65,76,63
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 3: ftyphevx
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\3]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,68,65,76,78
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 4: ftypheim
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\4]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,68,65,69,6d
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 5: ftypheis
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\5]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,68,65,69,73
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 6: ftyphevm
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\6]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,68,65,76,6d
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 7: ftyphevs
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\7]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,68,65,76,73
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 8: ftypmif1
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\8]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,6d,69,66,31
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; 9: ftypmsf1
+[HKEY_CLASSES_ROOT\CLSID\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}\Patterns\9]
+"Position"=dword:00000004
+"Length"=dword:00000008
+"EndOfStream"=dword:00000000
+"Pattern"=hex:66,74,79,70,6d,73,66,31
+"Mask"=hex:ff,ff,ff,ff,ff,ff,ff,ff
+
+; Register under CATID_WICBitmapDecoders
+[HKEY_CLASSES_ROOT\CLSID\{7ED96837-96F0-4812-B211-F13C24117ED3}\Instance\{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}]
+"CLSID"="{8F4B9A2E-6C3D-4E1B-9A75-2D8F0C4E7B31}"
+"FriendlyName"="HEIC/HEIF WIC Decoder (libheif)"
+
+; Wire .heic and .heif to Windows' built-in WIC Photo Thumbnail Provider
+[HKEY_CLASSES_ROOT\.heic]
+"PerceivedType"="image"
+"Content Type"="image/heic"
+
+[HKEY_CLASSES_ROOT\.heic\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}]
+@="{C7657C4A-9F68-40FA-A4DF-96BC08EB3551}"
+
+[HKEY_CLASSES_ROOT\.heif]
+"PerceivedType"="image"
+"Content Type"="image/heif"
+
+[HKEY_CLASSES_ROOT\.heif\ShellEx\{E357FCCD-A995-4576-B01F-234630154E96}]
+@="{C7657C4A-9F68-40FA-A4DF-96BC08EB3551}"
